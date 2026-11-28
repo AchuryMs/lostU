@@ -1,5 +1,7 @@
 # LostU · Frontend
 
+Sitio publicado: https://ashy-ocean-098110b0f.8.azurestaticapps.net
+
 Interfaz web de **LostU**, la plataforma de objetos perdidos y encontrados de la Universidad El Bosque.
 Proyecto del curso Cloud Computing y Arquitectura Serverless.
 
@@ -43,23 +45,14 @@ Variables (archivo `.env.local`, nunca se sube al repositorio):
 1. Crear la Static Web App (plan **Free**) en `rg-lostu-dev` conectada a este repositorio, rama `main`.
    - Build preset: **React** · App location: `/` · Api location: *(vacío)* · Output location: `dist`
 2. En GitHub, *Settings → Secrets and variables → Actions*, crear los secretos
-   `VITE_API_BASE`, `VITE_KEY_CONSULTAR`, `VITE_KEY_REGISTRAR` y `VITE_BLOQUES`.
-3. En el workflow que genera Azure (`.github/workflows/azure-static-web-apps-*.yml`), agregar al paso
-   `Build And Deploy`:
-
-   ```yaml
-   env:
-     VITE_API_BASE: ${{ secrets.VITE_API_BASE }}
-     VITE_KEY_CONSULTAR: ${{ secrets.VITE_KEY_CONSULTAR }}
-     VITE_KEY_REGISTRAR: ${{ secrets.VITE_KEY_REGISTRAR }}
-     VITE_BLOQUES: ${{ secrets.VITE_BLOQUES }}
-   ```
-
+   `VITE_KEY_CONSULTAR` y `VITE_KEY_REGISTRAR` con las claves de función.
+3. El workflow `.github/workflows/azure-static-web-apps-*.yml` ya pasa esas claves, la URL de la API
+   y la lista de bloques al paso `Build And Deploy` mediante `env:`.
 4. Agregar la URL de la Static Web App al CORS de la Function App:
 
    ```bash
    az functionapp cors add -g rg-lostu-dev -n func-lostu-dev-ueb01 \
-     --allowed-origins https://<nombre>.azurestaticapps.net
+     --allowed-origins https://ashy-ocean-098110b0f.8.azurestaticapps.net
    ```
 
 ## Limitaciones conocidas (MVP)
